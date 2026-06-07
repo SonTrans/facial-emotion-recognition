@@ -1,0 +1,37 @@
+# ==============================================================================
+# requirements.txt - Danh sách thư viện cần cài đặt
+# Hệ thống: Facial Emotion Recognition API
+# Môi trường: GPU 4GB VRAM (tối ưu bộ nhớ)
+# ==============================================================================
+
+# --- Web Framework ---
+fastapi==0.111.0          # Framework API chính
+uvicorn[standard]==0.30.1 # ASGI server để chạy FastAPI
+python-multipart==0.0.9   # Hỗ trợ nhận file upload (multipart/form-data)
+
+# --- Data Validation ---
+pydantic==2.7.1           # Khai báo và validate schema dữ liệu (tích hợp FastAPI)
+pydantic-settings==2.3.0  # Đọc cấu hình từ file .env
+
+# --- AI / Computer Vision ---
+# YOLOv8 (face detection) - bao gồm torch CPU/GPU tự động
+ultralytics==8.2.24       # Chứa YOLOv8, tự quản lý torch dependency
+
+# Deep Learning - PyTorch (CUDA 11.8 cho GPU 4GB VRAM)
+# Nếu dùng CUDA 12.x, thay "cu118" thành "cu121"
+# Cài thủ công theo lệnh dưới đây để đúng CUDA version:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+torch==2.3.0              # PyTorch cho custom emotion model
+torchvision==0.18.0       # Transforms và utilities cho vision
+
+# Computer Vision
+opencv-python==4.9.0.80   # Đọc/ghi ảnh, vẽ bounding box, crop khuôn mặt
+numpy==1.26.4             # Thao tác mảng số học
+
+# --- Utilities ---
+python-dotenv==1.0.1      # Đọc biến môi trường từ file .env
+Pillow==10.3.0            # Xử lý ảnh bổ trợ (đặc biệt khi dùng PIL transforms)
+aiofiles==23.2.1          # Đọc/ghi file bất đồng bộ (async)
+
+# --- Dev / Debug (tuỳ chọn, có thể xoá khi deploy) ---
+httpx==0.27.0             # HTTP client để test API nội bộ

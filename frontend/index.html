@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hệ thống phân tích và nhận diện cảm xúc khuôn mặt từ ảnh tĩnh sử dụng YOLOv8 và AI." />
+  <title>Hệ thống Phân loại Cảm xúc Khuôn mặt</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- Header                                                       -->
+  <!-- ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="logo-icon">🧠</span>
+        <div class="logo-text">
+          <h1>Phân loại Cảm xúc</h1>
+          <p>Nhận diện cảm xúc khuôn mặt bằng AI</p>
+        </div>
+      </div>
+      <div class="header-badge">YOLOv8 · PyTorch · 7 cảm xúc</div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- Main Content                                                 -->
+  <!-- ============================================================ -->
+  <main class="main-content">
+
+    <!-- Panel bên trái: Upload ảnh -->
+    <section class="panel upload-panel" aria-label="Khu vực tải ảnh lên">
+
+      <h2 class="panel-title">
+        <span class="panel-icon">📤</span> Tải ảnh lên
+      </h2>
+
+      <!-- Khu vực kéo thả / chọn file -->
+      <label class="dropzone" id="dropzone" for="file-input" role="button" tabindex="0">
+        <div class="dropzone-icon">🖼️</div>
+        <p class="dropzone-primary">Kéo &amp; thả ảnh vào đây</p>
+        <p class="dropzone-secondary">hoặc nhấn để chọn file (JPG, PNG, WEBP)</p>
+      </label>
+
+      <!-- Input file ẩn — được trigger bởi label.dropzone -->
+      <input
+        type="file"
+        id="file-input"
+        accept="image/jpeg,image/png,image/webp"
+        aria-label="Chọn file ảnh"
+        style="display: none;"
+      />
+
+      <!-- Thông tin file đã chọn -->
+      <div class="file-info" id="file-info" hidden>
+        <span class="file-icon">📎</span>
+        <span class="file-name" id="file-name">—</span>
+      </div>
+
+      <!-- Nút phân tích -->
+      <button
+        class="btn-analyze"
+        id="btn-analyze"
+        disabled
+        aria-label="Phân tích cảm xúc khuôn mặt"
+      >
+        <span class="btn-text">🔍 Phân tích</span>
+        <span class="btn-spinner" hidden aria-hidden="true"></span>
+      </button>
+
+      <!-- Trạng thái loading / thông báo -->
+      <div class="status-bar" id="status-bar" hidden>
+        <div class="status-content" id="status-content">
+          <!-- Nội dung được JS inject vào -->
+        </div>
+      </div>
+
+      <!-- Bảng thống kê cảm xúc -->
+      <div class="emotion-summary" id="emotion-summary" hidden>
+        <h3 class="summary-title">📊 Kết quả phân tích</h3>
+        <div class="summary-grid" id="summary-grid">
+          <!-- JS sẽ inject các thẻ .emotion-card vào đây -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Panel bên phải: Xem ảnh + Bounding Box -->
+    <section class="panel preview-panel" aria-label="Khu vực hiển thị kết quả">
+
+      <h2 class="panel-title">
+        <span class="panel-icon">🖼️</span> Kết quả nhận diện
+      </h2>
+
+      <!-- Wrapper chứa ảnh và bounding box — quan trọng: position: relative -->
+      <!-- Các div bounding box sẽ được đặt position: absolute bên trong -->
+      <div class="image-wrapper" id="image-wrapper">
+
+        <!-- Placeholder hiển thị khi chưa có ảnh -->
+        <div class="image-placeholder" id="image-placeholder">
+          <div class="placeholder-icon">📷</div>
+          <p>Ảnh sẽ hiển thị ở đây sau khi tải lên</p>
+        </div>
+
+        <!-- Thẻ <img> hiển thị ảnh gốc — ẩn trước khi người dùng chọn ảnh -->
+        <img
+          id="preview-img"
+          class="preview-image"
+          alt="Ảnh đang được phân tích"
+          hidden
+        />
+
+        <!-- Các bounding box div sẽ được JS tạo và chèn vào đây -->
+        <!-- Ví dụ cấu trúc một bbox (do JS tạo):
+          <div class="bbox" style="left:...px; top:...px; width:...px; height:...px;">
+            <div class="bbox-label">😊 Happy · 94%</div>
+          </div>
+        -->
+
+      </div><!-- /.image-wrapper -->
+
+      <!-- Chú thích bên dưới ảnh -->
+      <p class="preview-note" id="preview-note" hidden>
+        Đường viền màu biểu thị vị trí khuôn mặt được phát hiện.
+        Nhãn hiển thị cảm xúc và độ tin cậy.
+      </p>
+
+    </section>
+
+  </main><!-- /.main-content -->
+
+  <!-- ============================================================ -->
+  <!-- Footer                                                       -->
+  <!-- ============================================================ -->
+  <footer class="site-footer">
+    <p>Facial Emotion Recognition · YOLOv8 + PyTorch · 7 nhãn cảm xúc</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
